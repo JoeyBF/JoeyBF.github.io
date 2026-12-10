@@ -192,7 +192,7 @@ function runCmd(raw) {
       if (arg === 'about.txt') say('Mathematician turned systems programmer. Rust, CUDA, spectral sequences.');
       else if (arg === 'stem400.log') { say('2026-11-05        done: 81,002 bidegrees, 253,204 generators, 173,007 past t = 350. max rank 49 at (376, 24)', '#4ade80'); say('talk: https://youtu.be/5b8YDziWjAo', '#7a857a'); }
       else if (arg === 'interests.txt') say('crosswords, chess (1500 rapid), cooking, cinema');
-      else if (arg === 'resume.pdf') { say('binary file — opening in a sane viewer…'); window.open('/uploads/Resume_joeybf.pdf', '_blank'); }
+      else if (arg === 'resume.pdf') { say('binary file — opening in a sane viewer…'); window.open(fr ? '/uploads/CV_joeybf.pdf' : '/uploads/Resume_joeybf.pdf', '_blank'); }
       else if (!arg) say('cat: which file? try `ls`', '#f87171');
       else say(`cat: ${arg}: No such file or directory`, '#f87171');
       break;
