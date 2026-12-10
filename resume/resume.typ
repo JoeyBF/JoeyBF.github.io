@@ -68,7 +68,7 @@
 #project(
   name: tr(
     [Adams $E_2$ page through stem 400, distributed over GPUs in Rust + CUDA (#link("https://youtu.be/5b8YDziWjAo")[talk])],
-    [Page $E_2$ d’Adams jusqu’à la tige 400, répartie sur des GPU en Rust + CUDA (#link("https://youtu.be/5b8YDziWjAo")[exposé])],
+    [Page $E_2$ d’Adams jusqu’au degré 400, répartie sur des GPU en Rust + CUDA (#link("https://youtu.be/5b8YDziWjAo")[exposé])],
   ),
   dates: "2026",
   role: tr("Lead", "Responsable"),
@@ -77,17 +77,17 @@
 - #tr[
     Extended the largest computation in my field to stem 400: a 37-day, \~25,000 GPU-hour run on up to 45 GPUs (H200, L40S, V100, A30) on a shared Slurm cluster; fault-tolerant, upgraded live \~20 times. Complete agreement with independent results.
   ][
-    Prolongement jusqu’à la tige 400 du plus grand calcul de mon domaine: 37~jours, environ 25~000~heures-GPU, jusqu’à 45~GPU (H200, L40S, V100, A30) sur un cluster Slurm partagé; tolérant aux pannes, mis à jour à chaud environ 20~fois. Accord complet avec des résultats indépendants.
+    Extension au degré 400 du plus grand calcul de mon domaine: 37~jours, \~25~000~h-GPU, jusqu’à 45~GPU (H200, L40S, V100, A30) d’un cluster Slurm partagé; tolérant aux pannes, \~20~mises à jour à chaud. Accord total avec des calculs indépendants.
   ]
 - #tr[
     Row reduction over $FF_2$ built on the GPU GEMM below: a 1,048,576 $times$ 1,048,576 matrix (137 GB) in 12 min on one H200, against \~35 h extrapolated for the best CPU code; production results Freivalds-verified.
   ][
-    Élimination de Gauss sur $FF_2$, construite sur le produit matriciel GPU ci-dessous: une matrice de 1~048~576 $times$ 1~048~576 (137~Go) en 12~min sur un seul H200, contre environ 35~h (extrapolées) pour le meilleur code CPU; résultats de production vérifiés par des tests de Freivalds.
+    Élimination de Gauss sur $FF_2$, construite sur le GEMM GPU ci-dessous: matrice de 1~048~576 $times$ 1~048~576 (137~Go) en 12~min sur un H200, contre \~35~h (extrapolées) pour le meilleur code CPU; résultats de production vérifiés par test de Freivalds.
   ]
 - #tr[
     A benchmark workload went from 205.5 h on one node to 28.3 h on 23 GPUs. Milnor-multiplication kernels: \~37$times$ via rewrites. Traded storage for recompute: projected disk 12 PB $arrow$ \~100 GB, peak memory 700 GB $arrow$ 45 GB.
   ][
-    Charge de référence: 205,5~h sur un nœud $arrow$ 28,3~h sur 23~GPU. Noyaux de multiplication de Milnor: environ 37$times$ plus rapides grâce à des réécritures. Recalcul plutôt que stockage: disque projeté de 12~Po $arrow$ environ 100~Go, mémoire de pointe de 700~Go $arrow$ 45~Go.
+    Charge de référence: 205,5~h sur un nœud $arrow$ 28,3~h sur 23~GPU. Noyaux de multiplication de Milnor: \~37$times$ plus rapides après réécritures. Recalcul plutôt que stockage: disque projeté 12~Po $arrow$ \~100~Go, mémoire de pointe 700~Go $arrow$ 45~Go.
   ]
 
 #project(
@@ -99,27 +99,27 @@
 - #tr[
     Wrote an $FF_2$ matrix-multiply kernel for Hopper's 1-bit tensor cores (`wgmma.b1` PTX; TMA 128B-swizzled loads, warp-specialized pipelining, persistent kernels with grouped rasterization): 10,031 binary TOPS on one H200, 14.5$times$ the best GPU alternative and 331$times$ the best CPU code at the same size.
   ][
-    Écriture d’un noyau de produit matriciel sur $FF_2$ pour les cœurs tensoriels 1~bit de Hopper (PTX `wgmma.b1`; chargements TMA avec swizzle 128B, pipeline spécialisé par warp, noyaux persistants avec rastérisation groupée): 10~031~TOPS binaires sur un seul H200, 14,5$times$ la meilleure solution GPU et 331$times$ le meilleur code CPU à taille égale.
+    Noyau de produit matriciel sur $FF_2$ pour les cœurs tensoriels 1~bit de Hopper (PTX `wgmma.b1`; chargements TMA avec swizzle 128B, pipeline spécialisé par warp, noyaux persistants avec rastérisation groupée): 10~031~TOPS binaires sur un seul H200, 14,5$times$ la meilleure solution GPU et 331$times$ le meilleur code CPU à taille égale.
   ]
 - #tr[
     Wrote a CPU-based $FF_2$-GEMM achieving over 1 binary TOPS on a single core using a handwritten AVX-512 microkernel.
   ][
-    Écriture d’un GEMM sur $FF_2$ pour CPU qui dépasse 1~TOPS binaire sur un seul cœur grâce à un micronoyau AVX-512 écrit à la main.
+    GEMM CPU sur $FF_2$: plus de 1~TOPS binaire sur un seul cœur grâce à un micronoyau AVX-512 écrit à la main.
   ]
 - #tr[
     Architected a type-safe, SIMD-accelerated finite field library (primes up to $2^31 – 1$, prime powers via Zech logarithms).
   ][
-    Conception d’une bibliothèque de corps finis à typage sûr et accélérée par SIMD (nombres premiers jusqu’à $2^31 – 1$, puissances de premiers par logarithmes de Zech).
+    Bibliothèque de corps finis à typage sûr, accélérée par SIMD (premiers $<= 2^31 – 1$, leurs puissances par logarithmes de Zech).
   ]
 - #tr[
     Developed wait-free, write-once, trie-backed atomic data structures indexed by arbitrary tuples of integers.
   ][
-    Structures de données atomiques sans attente (wait-free), à écriture unique, adossées à un trie et indexées par des tuples arbitraires d’entiers.
+    Structures de données atomiques wait-free, à écriture unique, adossées à un trie et indexées par des tuples arbitraires d’entiers.
   ]
 - #tr[
     Put in place 400+ property-based tests (`proptest`) and `loom`/`miri` tests against UB and atomic memory ordering issues. Instrumented with `tracing`, which found a priority inversion; fixing it gave a 2$times$ speedup.
   ][
-    Plus de 400 tests par propriétés (`proptest`) et tests `loom`/`miri` contre les comportements indéfinis et les erreurs d’ordre mémoire atomique. Instrumentation avec `tracing`, qui a révélé une inversion de priorité; la corriger a donné une accélération de 2$times$.
+    Plus de 400 tests par propriétés (`proptest`) et tests `loom`/`miri` contre les comportements indéfinis et les erreurs d’ordre mémoire atomique. Instrumentation avec `tracing`: une inversion de priorité trouvée et corrigée, pour une accélération de 2$times$.
   ]
 
 #project(
@@ -131,7 +131,7 @@
 - #tr[
     Converts JSON data into self-contained interactive HTML charts for self-hosting, used by top researchers in the field. Added a WebGL2 renderer that fits the full stem-400 chart (1.1M nodes and edges) into a 1.4 MB file that decodes in \~130 ms.
   ][
-    Transforme des données JSON en graphiques HTML interactifs et autonomes, à héberger soi-même, utilisés par des chercheurs de premier plan du domaine. Ajout d’un moteur de rendu WebGL2 qui fait tenir le graphique complet jusqu’à la tige 400 (1,1~million de nœuds et d’arêtes) dans un fichier de 1,4~Mo décodé en environ 130~ms.
+    Convertit du JSON en graphiques HTML interactifs et autonomes, à héberger soi-même, utilisés par des chercheurs de pointe. Moteur WebGL2: tout le graphique jusqu’au degré 400 (1,1~million de nœuds et d’arêtes) tient en 1,4~Mo, décodé en \~130~ms.
   ]
 - #tr[
     Supports multi-page collections, KaTeX, pan/zoom, custom theming, with a `pydantic`-backed JSON schema. Built in Python with a Nix-flake development shell, `uv`, `ruff`, `pyright`, and published on PyPI.
@@ -173,7 +173,7 @@
 - #tr[
     *Programming Languages*: Rust (5 years, primary), CUDA/PTX, Python (15 years, intermittent), C/C++, x86-64 ASM, C\#, Java, WGSL
   ][
-    *Langages de programmation*: Rust (5~ans, principal), CUDA/PTX, Python (15~ans, de façon intermittente), #box[C/C++], assembleur x86-64, C\#, Java, WGSL
+    *Langages de programmation*: Rust (5~ans, principal), CUDA/PTX, Python (15~ans, intermittent), #box[C/C++], ASM x86-64, C\#, Java, WGSL
   ] | Bash, HTML/CSS, JavaScript, JSON, YAML | Typst, KaTeX, SVG | Glucose, CryptoMiniSat, Lean, Rocq
 - #tr[*Development Tools*][*Outils de développement*]: VSCode, Neovim | #tr[cargo ecosystem][écosystème cargo] (Rust), cudarc, NVRTC, uv, ruff, pyright (Python) | NixOS, Nix flakes, direnv | Slurm, Redis, Celery, GitHub Actions
 - #tr[*Testing & Performance*][*Tests et performance*]: proptest, Miri, Loom, Criterion, perf, flamegraph, tracing, Nsight
@@ -185,5 +185,5 @@
 - #tr[
     *Interests*: Crosswords (NYT Thursday solver, aiming for Saturday), chess (Chess.com 1500 Rapid), cooking, cinema
   ][
-    *Intérêts*: mots croisés (grilles du jeudi du NYT, en route vers celles du samedi), échecs (1500 en rapide sur Chess.com), cuisine, cinéma
+    *Intérêts*: mots croisés (jeudis du NYT, en route vers le samedi), échecs (1500 en rapide sur Chess.com), cuisine, cinéma
   ]
