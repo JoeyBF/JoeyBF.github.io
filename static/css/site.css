@@ -70,5 +70,6 @@ a.btn:visited { color: var(--btn-color); }
 .term-close:hover { color: #e8ede8 !important; }
 /* language button flags: Québec for French, Canada for English (a little joke on the usual France/US pair) */
 .flag { display: inline-block; height: 0.8em; width: auto; vertical-align: -0.05em; margin-right: 0.45em; box-shadow: 0 0 0 0.5px rgba(128,128,128,0.6); }
-.flag[viewBox="0 0 150 100"] { aspect-ratio: 3 / 2; }
-.flag[viewBox="-4800 -2400 9600 4800"] { aspect-ratio: 2 / 1; }
+/* Legal proportions: Québec 2:3 (Loi sur le drapeau et les emblèmes du Québec), Canada 1:2 (CAN/CGSB-98.1). */
+.flag-qc { aspect-ratio: 3 / 2; object-fit: fill; }
+.flag-ca { aspect-ratio: 2 / 1; }
