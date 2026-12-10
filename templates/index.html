@@ -70,7 +70,7 @@
 <div style="max-width: var(--maxw); margin: var(--wrap-margin); font-size: var(--fs); line-height: var(--lh)">
 
   <div style="display: flex; justify-content: flex-end; gap: 10px; flex-wrap: wrap; margin-bottom: 24px">
-    {% if lang == "fr" %}<a id="lang-switch" class="btn" href="/" hreflang="en" lang="en"><span style="display: var(--hacker-only)">[ english ]</span><span style="display: var(--web1-only)">English version</span></a>{% else %}<a id="lang-switch" class="btn" href="/fr/" hreflang="fr" lang="fr"><span style="display: var(--hacker-only)">[ fran&ccedil;ais ]</span><span style="display: var(--web1-only)">Version fran&ccedil;aise</span></a>{% endif %}
+    {% if lang == "fr" %}<a id="lang-switch" class="btn" href="/" hreflang="en" lang="en">{% include "partials/flag-ca.svg.html" %}<span style="display: var(--hacker-only)">[ english ]</span><span style="display: var(--web1-only)">English version</span></a>{% else %}<a id="lang-switch" class="btn" href="/fr/" hreflang="fr" lang="fr">{% include "partials/flag-qc.svg.html" %}<span style="display: var(--hacker-only)">[ fran&ccedil;ais ]</span><span style="display: var(--web1-only)">Version fran&ccedil;aise</span></a>{% endif %}
     <button id="theme-toggle" class="btn" type="button">{% if lang == "fr" %}<span style="display: var(--hacker-only)">[ passer au web 1.0 ]</span><span style="display: var(--web1-only)">Cliquez ici pour la version DE LUXE de cette page</span>{% else %}<span style="display: var(--hacker-only)">[ switch to web 1.0 ]</span><span style="display: var(--web1-only)">Click here for the FANCY version of this page</span>{% endif %}</button>
   </div>
 

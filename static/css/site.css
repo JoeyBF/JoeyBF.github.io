@@ -68,3 +68,7 @@ a.btn:visited { color: var(--btn-color); }
 .side-link:hover { color: #e8ede8 !important; background: none !important; }
 .repo-card:hover { border-color: #4ade80 !important; background: var(--card-bg) !important; }
 .term-close:hover { color: #e8ede8 !important; }
+/* language button flags: Québec for French, Canada for English (a little joke on the usual France/US pair) */
+.flag { display: inline-block; height: 0.8em; width: auto; vertical-align: -0.05em; margin-right: 0.45em; box-shadow: 0 0 0 0.5px rgba(128,128,128,0.6); }
+.flag[viewBox="0 0 150 100"] { aspect-ratio: 3 / 2; }
+.flag[viewBox="-4800 -2400 9600 4800"] { aspect-ratio: 2 / 1; }
