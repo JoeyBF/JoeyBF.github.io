@@ -8,6 +8,4 @@ zola build "$@"
 
 mkdir -p public/uploads
 typst compile resume/resume.en.typ public/uploads/Resume_joeybf.pdf
-if [ -f resume/resume.fr.typ ]; then
-  typst compile resume/resume.fr.typ public/uploads/CV_joeybf.pdf
-fi
+typst compile resume/resume.fr.typ public/uploads/CV_joeybf.pdf
