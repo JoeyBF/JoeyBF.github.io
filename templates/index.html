@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{#- Built by Zola from templates/index.html; English is content/_index.md, French content/_index.fr.md.
+    The copy for both languages sits side by side below: an if-lang-is-fr block, then the English in its else. #}
+{%- set page_url = get_url(path="@/_index.md", lang=lang) %}
+<title>{{ section.title }}</title>
+<meta name="description" content="{{ section.description }}">
+<meta property="og:title" content="{{ section.title }}">
+<meta property="og:description" content="{{ section.description }}">
+<meta property="og:image" content="{{ get_url(path='img/avatar.jpg') }}">
+<meta property="og:url" content="{{ page_url }}">
+<meta property="og:locale" content="{% if lang == "fr" %}fr_CA{% else %}en_US{% endif %}">
+<link rel="canonical" href="{{ page_url }}">
+<link rel="alternate" hreflang="en" href="{{ get_url(path='@/_index.md', lang='en') }}">
+<link rel="alternate" hreflang="fr" href="{{ get_url(path='@/_index.md', lang='fr') }}">
+<link rel="alternate" hreflang="x-default" href="{{ get_url(path='@/_index.md', lang='en') }}">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Joey Beauvais-Feisthauer",
+  "url": "{{ page_url }}",
+  "image": "{{ get_url(path='img/avatar.jpg') }}",
+  "jobTitle": "{% if lang == "fr" %}Mathématicien et programmeur système{% else %}Mathematician and systems programmer{% endif %}",
+  "alumniOf": [
+    { "@type": "CollegeOrUniversity", "name": "Wayne State University" },
+    { "@type": "CollegeOrUniversity", "name": "Western University" },
+    { "@type": "CollegeOrUniversity", "name": "University of Ottawa" }
+  ],
+  "sameAs": [
+    "https://github.com/JoeyBF",
+    "https://www.linkedin.com/in/joeybf/",
+    "https://orcid.org/0000-0002-2727-1279"
+  ]
+}
+</script>
+<!-- before the first paint: the saved theme; and on the English page, a saved (or browser) preference for French.
+     /en/ forwards here as /?lang=en, which always means English. -->
+<script>(function () {
+  var d = document.documentElement, q = new URLSearchParams(location.search);
+  try { if (localStorage.getItem('joeybf-theme') === 'web1') d.dataset.theme = 'web1'; } catch (e) {}
+  {%- if lang == "en" %}
+  if (q.get('lang') === 'en') { q.delete('lang'); var s = q.toString(); history.replaceState(null, '', location.pathname + (s ? '?' + s : '') + location.hash); return; }
+  var L = null; try { L = localStorage.getItem('joeybf-lang'); } catch (e) {}
+  if (L === 'fr' || (!L && /^fr\b/i.test(navigator.language || ''))) location.replace('/fr/' + location.search + location.hash);
+  {%- endif %}
+})();</script>
+<link rel="stylesheet" href="/css/site.css">
+<script src="/js/site.js" defer></script>
+</head>
+<body>
+
+<canvas id="bg" style="position: fixed; inset: 0; width: 100vw; height: 100vh; display: var(--canvas-display); z-index: 0; pointer-events: none"></canvas>
+
+<nav data-sidebar style="position: fixed; top: 150px; left: max(24px, calc(50% - 555px)); z-index: 5; display: var(--sidebar-display); flex-direction: column; gap: 9px; font-family: var(--mono); font-size: 12px">
+  <a class="side-link active" data-spy="now" href="#now"><span class="mk">&#9656; </span>{% if lang == "fr" %}maintenant{% else %}now{% endif %}</a>
+  <a class="side-link" data-spy="projects" href="#projects"><span class="mk">  </span>{% if lang == "fr" %}projets{% else %}projects{% endif %}</a>
+  <a class="side-link" data-spy="github" href="#github"><span class="mk">  </span>github</a>
+  <a class="side-link" data-spy="research" href="#research"><span class="mk">  </span>{% if lang == "fr" %}recherche{% else %}research{% endif %}</a>
+  <a class="side-link" data-spy="talks" href="#talks"><span class="mk">  </span>{% if lang == "fr" %}expos&eacute;s{% else %}talks{% endif %}</a>
+  <a class="side-link" data-spy="cv" href="#cv"><span class="mk">  </span>cv</a>
+  <a class="side-link" data-spy="offclock" href="#offclock"><span class="mk">  </span>{% if lang == "fr" %}temps libres{% else %}off the clock{% endif %}</a>
+</nav>
+
+<div style="min-height: 100vh; padding: var(--pad); position: relative; z-index: 1">
+<div style="max-width: var(--maxw); margin: var(--wrap-margin); font-size: var(--fs); line-height: var(--lh)">
+
+  <div style="display: flex; justify-content: flex-end; gap: 10px; flex-wrap: wrap; margin-bottom: 24px">
+    {% if lang == "fr" %}<a id="lang-switch" class="btn" href="/" hreflang="en" lang="en"><span style="display: var(--hacker-only)">[ english ]</span><span style="display: var(--web1-only)">English version</span></a>{% else %}<a id="lang-switch" class="btn" href="/fr/" hreflang="fr" lang="fr"><span style="display: var(--hacker-only)">[ fran&ccedil;ais ]</span><span style="display: var(--web1-only)">Version fran&ccedil;aise</span></a>{% endif %}
+    <button id="theme-toggle" class="btn" type="button">{% if lang == "fr" %}<span style="display: var(--hacker-only)">[ passer au web 1.0 ]</span><span style="display: var(--web1-only)">Cliquez ici pour la version DE LUXE de cette page</span>{% else %}<span style="display: var(--hacker-only)">[ switch to web 1.0 ]</span><span style="display: var(--web1-only)">Click here for the FANCY version of this page</span>{% endif %}</button>
+  </div>
+
+  <header data-screen-label="Header" style="display: var(--header-display); gap: 28px; align-items: flex-start; flex-wrap: wrap">
+    <div class="portrait-box" style="flex: 0 0 auto; order: 2">
+      <img src="/img/avatar.webp" alt="{% if lang == "fr" %}Joey Beauvais-Feisthauer à sa collation des grades de doctorat{% else %}Joey Beauvais-Feisthauer at his PhD commencement{% endif %}" style="display: block; width: 231px; height: calc(231px * 1.6180339887); object-fit: cover; border-radius: 4px">
+    </div>
+    <div style="flex: 1 1 380px; min-width: 300px">
+      <div id="shell-prompt" class="hover-accent" title="{% if lang == "fr" %}cliquez pour un terminal{% else %}click for a shell{% endif %}" style="display: var(--hacker-only); color: var(--dim); font-size: 13px; font-family: var(--mono); cursor: pointer">~/joeybf&nbsp;<span style="color: #2a332b">&#9608;</span></div>
+      <h1 style="color: var(--bright); font-size: min(var(--h1-fs), 7vw); line-height: 1.2; margin: var(--h1-margin); font-weight: 700; letter-spacing: var(--h1-ls)">Joey <span style="white-space: nowrap">Beauvais-Feisthauer</span></h1>
+      {% if lang == "fr" %}<div style="color: var(--dim); font-size: var(--meta-fs); margin-bottom: 14px">Ph.&nbsp;D. &middot; il/lui &middot; Qu&eacute;bec (Qu&eacute;bec)</div>{% else %}<div style="color: var(--dim); font-size: var(--meta-fs); margin-bottom: 14px">PhD &middot; he/him &middot; Qu&eacute;bec City, QC</div>{% endif %}
+      {% if lang == "fr" %}<p style="margin: 0 0 16px; color: var(--fg)">Math&eacute;maticien devenu programmeur syst&egrave;me. Je calcule des choses autrefois jug&eacute;es incalculables, puis je fais en sorte que l&rsquo;ordinateur les calcule aussi vite que la physique le permet. Derni&egrave;rement&nbsp;: le calcul de la page E&#8322; d&rsquo;Adams jusqu&rsquo;&agrave; la tige 400 sur une grappe comptant jusqu&rsquo;&agrave; 45 GPU, en Rust et en CUDA, avec un produit matriciel sur &#120125;&#8322; qui atteint 10&nbsp;millions de milliards d&rsquo;op&eacute;rations binaires par seconde sur un seul GPU.</p>{% else %}<p style="margin: 0 0 16px; color: var(--fg)">Mathematician turned systems programmer. I compute things that were previously considered uncomputable, then make the computer do it as fast as physics allows. Most recently: computed the Adams E&#8322; page through stem 400 on a cluster of up to 45 GPUs, in Rust and CUDA, with a matrix multiply over &#120125;&#8322; that runs at 10 quadrillion bit operations per second on one GPU.</p>{% endif %}
+      <nav style="display: var(--nav-display); gap: 8px 18px; flex-wrap: wrap; font-size: 14px; font-family: var(--mono-ui)">
+        <a href="mailto:joey@joeybf.phd">joey@joeybf.phd</a>
+
+        <span style="display: var(--web1-only)">|</span>
+        <a href="https://github.com/JoeyBF">github.com/JoeyBF</a>
+        <span style="display: var(--web1-only)">|</span>
+        <a href="https://www.linkedin.com/in/joeybf/">linkedin</a>
+        <span style="display: var(--web1-only)">|</span>
+        <a href="https://orcid.org/0000-0002-2727-1279">orcid</a>
+        <span style="display: var(--web1-only)">|</span>
+        <a href="/charts/">charts/</a>
+        <span style="display: var(--web1-only)">|</span>
+        {% if lang == "fr" %}<a href="/uploads/Resume_joeybf.pdf" hreflang="en">cv.pdf (en anglais)&nbsp;&rarr;</a>{% else %}<a href="/uploads/Resume_joeybf.pdf">resume.pdf&nbsp;&rarr;</a>{% endif %}
+      </nav>
+    </div>
+  </header>
+
+  <hr style="border-style: var(--hr-style); border-width: var(--hr-width); border-color: var(--hr-color); margin: var(--hr-margin)" />
+
+  <section id="now" data-screen-label="Now">
+    <h2 style="color: var(--bright); font-size: var(--h2-fs); margin: var(--h2-margin); font-weight: 700"><span style="display: var(--hacker-only); color: var(--accent)">## </span>{% if lang == "fr" %}<span>En ce moment</span>{% else %}<span>Now</span>{% endif %}</h2>
+    <ul style="margin: var(--ul-margin); padding-left: var(--ul-pad); display: var(--ul-display); flex-direction: column; gap: var(--li-gap)">
+      {% if lang == "fr" %}<li>Termin&eacute; le 5&nbsp;novembre 2026&nbsp;: la page E&#8322; d&rsquo;Adams de la sph&egrave;re &agrave; p&nbsp;=&nbsp;2 jusqu&rsquo;&agrave; la <strong style="color: var(--bright)">tige 400</strong> (s&nbsp;&le;&nbsp;202), bien au-del&agrave; du meilleur graphique pr&eacute;c&eacute;dent (Wu, t&nbsp;&le;&nbsp;350). <a href="#talks">Expos&eacute;</a> et <a href="#projects">graphique</a>. Prochaine &eacute;tape&nbsp;: les produits et les diff&eacute;rentielles d&#8322;.</li>{% else %}<li>Finished November 5, 2026: the Adams E&#8322; page of the sphere at p&nbsp;=&nbsp;2 through <strong style="color: var(--bright)">stem 400</strong> (s&nbsp;&le;&nbsp;202), well past the previous best chart (Wu, t&nbsp;&le;&nbsp;350). <a href="#talks">Talk</a> and <a href="#projects">chart</a>. Next up: products and the d&#8322; differentials.</li>{% endif %}
+      {% if lang == "fr" %}<li>D&eacute;veloppeur principal du <a href="https://github.com/SpectralSequences/sseq">projet SpectralSequences</a> &mdash; des outils haute performance pour la th&eacute;orie de l&rsquo;homotopie stable computationnelle.</li>{% else %}<li>Lead developer of the <a href="https://github.com/SpectralSequences/sseq">SpectralSequences project</a> &mdash; high-performance machinery for computational stable homotopy theory.</li>{% endif %}
+      {% if lang == "fr" %}<li>Je d&eacute;veloppe <a href="https://github.com/JoeyBF/SeqSee">SeqSee</a>, un visualiseur interactif de suites spectrales utilis&eacute; par des chercheurs de premier plan du domaine.</li>{% else %}<li>Building <a href="https://github.com/JoeyBF/SeqSee">SeqSee</a>, an interactive spectral sequence visualizer used by top researchers in the field.</li>{% endif %}
+      {% if lang == "fr" %}<li>Fra&icirc;chement dipl&ocirc;m&eacute; du doctorat (2025), ouvert aux probl&egrave;mes int&eacute;ressants &mdash; surtout s&rsquo;ils exigent de la haute performance et beaucoup de mat&eacute;riel.</li>{% else %}<li>Freshly minted PhD (2025), open to interesting problems &mdash; especially if they involve high performance and lots of hardware.</li>{% endif %}
+    </ul>
+  </section>
+
+  <hr style="border-style: var(--hr-style); border-width: var(--hr-width); border-color: var(--hr-color); margin: var(--hr-margin)" />
+
+  <section id="projects" data-screen-label="Projects">
+    <h2 style="color: var(--bright); font-size: var(--h2-fs); margin: var(--h2-margin); font-weight: 700"><span style="display: var(--hacker-only); color: var(--accent)">## </span>{% if lang == "fr" %}<span>Projets</span>{% else %}<span>Projects</span>{% endif %}</h2>
+
+    <div style="display: flex; flex-direction: column; gap: 26px">
+      <article>
+        <div style="display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap">
+          <h3 style="margin: 0; font-size: 15px; color: var(--bright); font-family: var(--mono-ui); font-weight: 700"><a href="#talks" style="color: var(--bright)">{% if lang == "fr" %}<span>Ext jusqu&rsquo;&agrave; la tige 400</span>{% else %}<span>Ext to stem 400</span>{% endif %}</a></h3>
+          {% if lang == "fr" %}<span style="color: var(--dim); font-size: var(--meta-fs); font-family: var(--mono-ui)">Rust &middot; CUDA &middot; bas&eacute; sur sseq &middot; 2026</span>{% else %}<span style="color: var(--dim); font-size: var(--meta-fs); font-family: var(--mono-ui)">Rust &middot; CUDA &middot; built on sseq &middot; 2026</span>{% endif %}
+        </div>
+        {% if lang == "fr" %}<p style="margin: 8px 0 0">Le calcul des <a class="ref" href="https://en.wikipedia.org/wiki/Homotopy_groups_of_spheres">groupes d&rsquo;homotopie stables des sph&egrave;res</a> est sans doute le probl&egrave;me le plus central de la th&eacute;orie de l&rsquo;homotopie stable. Le meilleur outil pour s&rsquo;y attaquer, la <a class="ref" href="https://en.wikipedia.org/wiki/Adams_spectral_sequence">suite spectrale d&rsquo;Adams</a>, part d&rsquo;un tableau (sa page E&#8322;) qu&rsquo;une longue tradition pousse toujours plus loin. Ce calcul le pousse jusqu&rsquo;&agrave; la tige 400, bien au-del&agrave; du meilleur r&eacute;sultat pr&eacute;c&eacute;dent.</p>{% else %}<p style="margin: 8px 0 0">Computing the <a class="ref" href="https://en.wikipedia.org/wiki/Homotopy_groups_of_spheres">stable homotopy groups of spheres</a> is arguably the most central problem in stable homotopy theory. The best tool for it, the <a class="ref" href="https://en.wikipedia.org/wiki/Adams_spectral_sequence">Adams spectral sequence</a>, starts from a table (its E&#8322; page) with a long tradition of being pushed further and further. This run pushes it through stem 400, far past the previous best.</p>{% endif %}
+        <ul style="margin: var(--ul-margin); padding-left: var(--ul-pad); display: var(--ul-display); flex-direction: column; gap: 6px; margin-top: 8px">
+          {% if lang == "fr" %}<li>R&eacute;partition de l&rsquo;algorithme principal sur jusqu&rsquo;&agrave; 45 GPU de quatre types (H200, L40S, V100, A30) sur une grappe de calcul haute performance partag&eacute;e&nbsp;: un coordonnateur, des travailleurs sans &eacute;tat ordonnanc&eacute;s par <a class="ref" href="https://slurm.schedmd.com/">Slurm</a>, la r&eacute;duction de lignes offerte comme service. Sur une charge de r&eacute;f&eacute;rence&nbsp;: <strong style="color: var(--bright)">205,5&nbsp;h sur un n&oelig;ud &rarr; 28,3&nbsp;h sur 23 GPU</strong>.</li>{% else %}<li>Distributed the core algorithm across up to 45 GPUs of four kinds (H200, L40S, V100, A30) on a shared HPC cluster: one coordinator, stateless workers scheduled through <a class="ref" href="https://slurm.schedmd.com/">Slurm</a>, row reduction as a service. On a benchmark workload: <strong style="color: var(--bright)">205.5&nbsp;h on one node &rarr; 28.3&nbsp;h on 23 GPUs</strong>.</li>{% endif %}
+          {% if lang == "fr" %}<li>D&eacute;couverte d&rsquo;une structure math&eacute;matique qui d&eacute;gage beaucoup plus de travail parall&egrave;le. &Agrave; l&rsquo;int&eacute;rieur de chaque &eacute;tape, le graphe de d&eacute;pendances devient exponentiellement large, mais seulement polynomialement profond. Entre les &eacute;tapes, l&rsquo;alg&egrave;bre permet une relaxation qui r&eacute;duit de moiti&eacute; le chemin critique. Ensemble, elles ont fait passer le parall&eacute;lisme de l&rsquo;&eacute;quivalent d&rsquo;environ 20&nbsp;GPU &agrave; environ 190.</li>{% else %}<li>Found structure in the mathematics that exposes far more parallel work. Inside each step, the dependency graph grows exponentially wide but only polynomially deep. Between steps, the algebra allows a relaxation that halves the critical path. Together they took the run from ~20 GPUs&rsquo; worth of parallelism to ~190.</li>{% endif %}
+          {% if lang == "fr" %}<li>R&eacute;duction de lignes sur &#120125;&#8322;, construite sur le produit matriciel GPU d&eacute;crit plus bas&nbsp;: <strong style="color: var(--bright)">une matrice de 1&nbsp;048&nbsp;576&nbsp;&times;&nbsp;1&nbsp;048&nbsp;576 (137&nbsp;Go) en 12&nbsp;minutes</strong> sur un seul H200, contre environ 35&nbsp;heures (extrapol&eacute;es) pour le meilleur code CPU. Les r&eacute;sultats de production sont v&eacute;rifi&eacute;s par des <a class="ref" href="https://en.wikipedia.org/wiki/Freivalds%27_algorithm">tests de Freivalds</a>.</li>{% else %}<li>Row reduction over &#120125;&#8322;, built on the GPU matrix multiply below: <strong style="color: var(--bright)">a 1,048,576&nbsp;&times;&nbsp;1,048,576 matrix (137&nbsp;GB) in 12 minutes</strong> on one H200, against ~35 hours extrapolated for the best CPU code. Production results are verified by <a class="ref" href="https://en.wikipedia.org/wiki/Freivalds%27_algorithm">Freivalds checks</a>.</li>{% endif %}
+          {% if lang == "fr" %}<li>R&eacute;&eacute;critures successives du noyau GPU le plus sollicit&eacute;&nbsp;: environ 37&times; plus rapide sur un lot de travail fixe. La derni&egrave;re &eacute;lague son espace de recherche au lieu de l&rsquo;explorer par force brute, avec 2,4&times; moins d&rsquo;&eacute;tat par fil d&rsquo;ex&eacute;cution et une m&eacute;moire GPU pass&eacute;e de 90&nbsp;Go &agrave; moins de 2&nbsp;Go, ce qui a permis &agrave; des cartes plus anciennes de 16&nbsp;Go de se joindre au calcul.</li>{% else %}<li>Successive rewrites of the hottest GPU kernel: ~37&times; on a fixed batch of work. The last one prunes its search space instead of brute-forcing it, with 2.4&times; less state per thread and device memory from 90&nbsp;GB to under 2&nbsp;GB, which let older 16&nbsp;GB cards join the run.</li>{% endif %}
+          {% if lang == "fr" %}<li>Recalcul plut&ocirc;t que stockage&nbsp;: <strong style="color: var(--bright)">12&nbsp;Po projet&eacute;s sur disque &rarr; environ 100&nbsp;Go</strong>, et c&rsquo;est plus rapide, parce que le syst&egrave;me de fichiers parall&egrave;le &eacute;tait le goulot d&rsquo;&eacute;tranglement. La m&eacute;moire de pointe est pass&eacute;e de plus de 700&nbsp;Go (processus tu&eacute;s faute de m&eacute;moire) &agrave; 45&nbsp;Go.</li>{% else %}<li>Traded storage for recompute: <strong style="color: var(--bright)">12&nbsp;PB projected on disk &rarr; ~100&nbsp;GB</strong>, and faster, because the parallel filesystem had been the bottleneck. Peak memory went from over 700&nbsp;GB (out-of-memory kills) to 45&nbsp;GB.</li>{% endif %}
+          {% if lang == "fr" %}<li>Tol&eacute;rance aux pannes sur une grappe partag&eacute;e&nbsp;: pendant les 37&nbsp;jours de calcul, les travailleurs allaient et venaient au gr&eacute; de la fin et du renouvellement de leurs allocations, avec des points de reprise tout du long, et le coordonnateur a &eacute;t&eacute; mis &agrave; jour &agrave; chaud une vingtaine de fois sans perdre de travail termin&eacute;.</li>{% else %}<li>Fault-tolerant on a shared cluster: over the 37-day run, workers came and went as their allocations ended and restarted, with checkpoint/restart throughout, and the coordinator was upgraded live ~20 times without losing completed work.</li>{% endif %}
+        </ul>
+        <div style="color: var(--bright); font-weight: 700; font-variant-caps: all-small-caps; letter-spacing: 0.06em; font-size: var(--fs); font-family: var(--mono-ui); margin-top: 14px">{% if lang == "fr" %}<span>Gros chiffres impressionnants</span>{% else %}<span>Impressive big numbers</span>{% endif %}</div>
+        {% if lang == "fr" %}<dl style="display: var(--dl-display); grid-template-columns: 110px 1fr; gap: 6px 20px; margin: 6px 0 0; font-size: var(--small-fs)">
+          <dt style="color: var(--dim); font-family: var(--mono-ui)">mat&eacute;riel</dt>
+          <dd style="margin: var(--dd-margin)">jusqu&rsquo;&agrave; 45 GPU de quatre types, sur la <a class="ref" href="https://computing.wayne.edu/hpc">HPC Grid de Wayne State</a></dd>
+          <dt style="color: var(--dim); font-family: var(--mono-ui)">calcul</dt>
+          <dd style="margin: var(--dd-margin)">environ 25&nbsp;000 heures-GPU, environ 18&nbsp;millions de milliards de produits de Milnor et environ 1,2&nbsp;&times;&nbsp;10&sup2;&sup1; op&eacute;rations binaires de r&eacute;duction de lignes pendant les 37&nbsp;jours de calcul</dd>
+          <dt style="color: var(--dim); font-family: var(--mono-ui)">pointe</dt>
+          <dd style="margin: var(--dd-margin)">10,5&nbsp;To de m&eacute;moire r&eacute;partis sur 17 n&oelig;uds; la r&eacute;solution elle-m&ecirc;me occupe environ 100&nbsp;Go sur disque</dd>
+          <dt style="color: var(--dim); font-family: var(--mono-ui)">code</dt>
+          <dd style="margin: var(--dd-margin)">de 45&nbsp;k &agrave; 129&nbsp;k lignes de Rust et de CUDA, de juin &agrave; octobre; plus de 1&nbsp;200 commits, 54 demandes de tirage en amont</dd>
+        </dl>{% else %}<dl style="display: var(--dl-display); grid-template-columns: 110px 1fr; gap: 6px 20px; margin: 6px 0 0; font-size: var(--small-fs)">
+          <dt style="color: var(--dim); font-family: var(--mono-ui)">hardware</dt>
+          <dd style="margin: var(--dd-margin)">up to 45 GPUs of four kinds, on <a class="ref" href="https://computing.wayne.edu/hpc">Wayne State&rsquo;s HPC Grid</a></dd>
+          <dt style="color: var(--dim); font-family: var(--mono-ui)">compute</dt>
+          <dd style="margin: var(--dd-margin)">~25,000 GPU-hours, ~18 quadrillion Milnor products and ~1.2 sextillion bit operations of row reduction over the 37-day run</dd>
+          <dt style="color: var(--dim); font-family: var(--mono-ui)">peak</dt>
+          <dd style="margin: var(--dd-margin)">10.5 TB of memory held across 17 nodes; the resolution itself is ~100 GB on disk</dd>
+          <dt style="color: var(--dim); font-family: var(--mono-ui)">code</dt>
+          <dd style="margin: var(--dd-margin)">45k &rarr; 129k lines of Rust and CUDA, June to October; 1,200+ commits, 54 upstream pull requests</dd>
+        </dl>{% endif %}
+        <div class="gallery">
+          <a class="fig" href="/img/census-node-vs-fleet.png" target="_blank" rel="noopener"><img src="/img/thumb/census-node-vs-fleet.webp" alt="{% if lang == "fr" %}Tiges 0 à 300 avec s jusqu’à 202&nbsp;: 205,5 heures sur un nœud de 4 GPU contre 28,3 heures sur 23 GPU (8 H200 et 15 L40S){% else %}Stems 0 to 300 with s up to 202: 205.5 hours on one 4-GPU node versus 28.3 hours on 23 GPUs (8 H200 and 15 L40S){% endif %}" loading="lazy" />{% if lang == "fr" %}<span>un n&oelig;ud contre 23 GPU</span>{% else %}<span>one node vs 23 GPUs</span>{% endif %}</a>
+          <a class="fig" href="/img/n400-work-progress.png" target="_blank" rel="noopener"><img src="/img/thumb/n400-work-progress.webp" alt="{% if lang == "fr" %}Part du travail effectué selon la part des bidegrés terminés, du 4 octobre au 5 novembre&nbsp;: le travail progresse régulièrement en octobre, alors que la plupart des bidegrés ne se terminent qu’après le 29 octobre{% else %}Share of the work done against share of bidegrees completed, October 4 to November 5: work climbs steadily through October, while most bidegrees finish only after October 29{% endif %}" loading="lazy" />{% if lang == "fr" %}<span>le travail, pas les bidegr&eacute;s</span>{% else %}<span>work, not bidegrees</span>{% endif %}</a>
+          <a class="fig" href="/img/row-reduction-crossover.png" target="_blank" rel="noopener"><img src="/img/thumb/row-reduction-crossover.webp" alt="{% if lang == "fr" %}Temps de réduction de lignes selon la taille de la matrice&nbsp;: plus lent que le meilleur code CPU pour les petites tailles, 16 fois plus rapide à 65&nbsp;536, 12 minutes à 1&nbsp;048&nbsp;576 contre environ 35 heures{% else %}Row reduction time against matrix size: slower than the best CPU code when small, 16 times faster at 65,536, 12 minutes at 1,048,576 against about 35 hours{% endif %}" loading="lazy" />{% if lang == "fr" %}<span>r&eacute;duction de lignes contre CPU</span>{% else %}<span>row reduction vs CPU</span>{% endif %}</a>
+          <a class="fig" href="/img/kernel-rewrites.png" target="_blank" rel="noopener"><img src="/img/thumb/kernel-rewrites.webp" alt="{% if lang == "fr" %}Secondes par lot pour chaque noyau de multiplication&nbsp;: noyau matriciel, bilatéral, anti-diagonal; 37 fois plus rapide au total{% else %}Seconds per batch for each multiplication kernel: matrix kernel, two-sided, anti-diagonal, 37 times faster overall{% endif %}" loading="lazy" />{% if lang == "fr" %}<span>37&times; en trois noyaux</span>{% else %}<span>37&times; in three kernels</span>{% endif %}</a>
+          <a class="fig" href="/img/storage-projection.png" target="_blank" rel="noopener"><img src="/img/thumb/storage-projection.webp" alt="{% if lang == "fr" %}Espace disque projeté pour les données sauvegardées, qui atteint 12 pétaoctets à la tige 400, au-delà de l’espace libre de la grappe{% else %}Projected disk needed for saved data, reaching 12 petabytes at stem 400, above the cluster&rsquo;s free space{% endif %}" loading="lazy" />{% if lang == "fr" %}<span>12&nbsp;Po dont on n&rsquo;avait pas besoin</span>{% else %}<span>12 PB we didn&rsquo;t need</span>{% endif %}</a>
+        </div>
+        {% if lang == "fr" %}<p style="margin: 10px 0 0; font-size: var(--small-fs); color: var(--dim)">Le code de production de ce calcul vit sur sa propre branche; les morceaux autonomes sont en cours de r&eacute;int&eacute;gration dans sseq.</p>{% else %}<p style="margin: 10px 0 0; font-size: var(--small-fs); color: var(--dim)">The production code for this run lives on its own branch; the pieces that stand on their own are being backported to sseq.</p>{% endif %}
+      </article>
+
+      <article>
+        <div style="display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap">
+          <h3 style="margin: 0; font-size: 15px; color: var(--bright); font-family: var(--mono-ui); font-weight: 700"><a href="https://github.com/SpectralSequences/sseq" style="color: var(--bright)">sseq</a></h3>
+          {% if lang == "fr" %}<span style="color: var(--dim); font-size: var(--meta-fs); font-family: var(--mono-ui)">Rust &middot; d&eacute;veloppeur principal &middot; depuis 2023</span>{% else %}<span style="color: var(--dim); font-size: var(--meta-fs); font-family: var(--mono-ui)">Rust &middot; lead developer &middot; 2023&ndash;present</span>{% endif %}
+        </div>
+        {% if lang == "fr" %}<ul style="margin: var(--ul-margin); padding-left: var(--ul-pad); display: var(--ul-display); flex-direction: column; gap: 6px; margin-top: 8px">
+          <li>Une biblioth&egrave;que Rust libre pour le calcul &agrave; grande &eacute;chelle en topologie alg&eacute;brique. Elle a produit notre jeu de donn&eacute;es publi&eacute; jusqu&rsquo;&agrave; la tige 256 (2023) et le calcul jusqu&rsquo;&agrave; la tige 400 ci-dessus.</li>
+          <li>R&eacute;&eacute;criture de la boucle la plus sollicit&eacute;e pour qu&rsquo;elle n&rsquo;examine que les candidats qui peuvent contribuer, au lieu de tout &eacute;num&eacute;rer pour en jeter la majeure partie&nbsp;: <strong style="color: var(--bright)">18&times; plus rapide sur CPU</strong> &agrave; la plus grande taille test&eacute;e (1,9&times; &agrave; la plus petite), avec un &eacute;cart qui se creuse r&eacute;guli&egrave;rement avec la taille. La m&ecirc;me id&eacute;e est au c&oelig;ur du noyau GPU du calcul ci-dessus.</li>
+          <li>Remplacement d&rsquo;une recherche dans une table de hachage, dans la boucle interne, par un indexage en forme close&nbsp;: <strong style="color: var(--bright)">2,7&times; plus rapide</strong> &agrave; grande &eacute;chelle, et les tables principales pass&eacute;es de 12,4&nbsp;Go de m&eacute;moire &agrave; 2,1&nbsp;Go.</li>
+          <li>&Eacute;criture &agrave; la main d&rsquo;un produit matriciel sur &#120125;&#8322; pour les c&oelig;urs tenseurs Hopper, bas&eacute; sur l&rsquo;instruction 1&nbsp;bit <a class="ref" href="https://docs.nvidia.com/cuda/parallel-thread-execution/#asynchronous-warpgroup-level-matrix-instructions"><code style="font-family: var(--mono); color: var(--code-color)">wgmma &hellip; and.popc</code></a>&nbsp;: <strong style="color: var(--bright)">10&nbsp;031&nbsp;billions d&rsquo;op&eacute;rations binaires par seconde</strong> sur un seul H200, soit 14,5&times; le meilleur autre code GPU et 331&times; le meilleur code CPU &agrave; taille &eacute;gale. Construit en 12&nbsp;phases&nbsp;: chargements TMA avec un swizzle de 128&nbsp;octets, pipeline producteur/consommateur sp&eacute;cialis&eacute; par warp, grille persistante avec rast&eacute;risation group&eacute;e des tuiles, multidiffusion TMA entre grappes et blocage en registres.</li>
+          <li>&Eacute;criture &agrave; la main d&rsquo;un micronoyau AVX-512 pour la multiplication de matrices sur &#120125;&#8322;&nbsp;: <strong style="color: var(--bright)">plus de mille milliards d&rsquo;op&eacute;rations binaires par seconde sur un seul c&oelig;ur CPU</strong>.</li>
+          <li>G&eacute;n&eacute;ralisation de l&rsquo;algorithme principal &agrave; toute une famille d&rsquo;alg&egrave;bres apparent&eacute;es (tous les nombres premiers, plus les variantes utilis&eacute;es en th&eacute;orie de l&rsquo;homotopie motivique), &agrave; partir d&rsquo;une seule impl&eacute;mentation g&eacute;n&eacute;rique plut&ocirc;t que de branches de cas particuliers.</li>
+          <li>En r&eacute;vision&nbsp;: le reste du moteur GPU et le solveur distribu&eacute; du calcul ci-dessus.</li>
+          <li>Arithm&eacute;tique typ&eacute;e des corps finis pour les nombres premiers jusqu&rsquo;&agrave; 2&#179;&#185;&nbsp;&minus;&nbsp;1, gr&acirc;ce aux g&eacute;n&eacute;riques const et aux intrins&egrave;ques SIMD; corps d&rsquo;ordre non premier par les logarithmes de Zech.</li>
+          <li>Structures de donn&eacute;es atomiques sans attente (wait-free), adoss&eacute;es &agrave; des tries, &agrave; &eacute;criture unique.</li>
+          <li>Plus de 400 <a class="ref" href="https://docs.rs/proptest">tests bas&eacute;s sur les propri&eacute;t&eacute;s</a>, plus <a class="ref" href="https://docs.rs/loom"><code style="font-family: var(--mono); color: var(--code-color)">loom</code></a>/<a class="ref" href="https://github.com/rust-lang/miri"><code style="font-family: var(--mono); color: var(--code-color)">miri</code></a> contre les comportements ind&eacute;finis. D&eacute;couverte d&rsquo;une inversion de priorit&eacute; gr&acirc;ce &agrave; <a class="ref" href="https://docs.rs/tracing"><code style="font-family: var(--mono); color: var(--code-color)">tracing</code></a>; sa correction a &eacute;pargn&eacute; des jours de calcul.</li>
+        </ul>{% else %}<ul style="margin: var(--ul-margin); padding-left: var(--ul-pad); display: var(--ul-display); flex-direction: column; gap: 6px; margin-top: 8px">
+          <li>An open-source Rust library for large-scale computation in algebraic topology. It produced our published stem-256 dataset (2023) and the stem-400 run above.</li>
+          <li>Rewrote the hottest loop to search only the candidates that can contribute, instead of enumerating everything and throwing most of it away: <strong style="color: var(--bright)">18&times; faster on CPU</strong> at the largest size tested (1.9&times; at the smallest), with the gap widening steadily with size. The same idea drives the GPU kernel in the run above.</li>
+          <li>Replaced a hash-map lookup in the inner loop with closed-form indexing: <strong style="color: var(--bright)">2.7&times; faster</strong> at scale, and the core tables from 12.4&nbsp;GB of memory to 2.1&nbsp;GB.</li>
+          <li>Hand-wrote a Hopper tensor-core matrix multiply over &#120125;&#8322;, built on the 1-bit <a class="ref" href="https://docs.nvidia.com/cuda/parallel-thread-execution/#asynchronous-warpgroup-level-matrix-instructions"><code style="font-family: var(--mono); color: var(--code-color)">wgmma &hellip; and.popc</code></a> instruction: <strong style="color: var(--bright)">10,031 trillion bit operations per second</strong> on one H200, 14.5&times; the best other GPU code and 331&times; the best CPU code at the same size. Built up in 12 phases: TMA loads with a 128-byte swizzle, warp-specialized producer/consumer pipelining, a persistent grid with grouped tile rasterization, TMA multicast across clusters, and register blocking.</li>
+          <li>Hand-wrote an AVX-512 microkernel for matrix multiplication over 𝔽₂: <strong style="color: var(--bright)">over a trillion bit operations per second on a single CPU core</strong>.</li>
+          <li>Generalized the main algorithm to an entire family of related algebras (every prime, plus the variants used in motivic homotopy theory), built on one generic implementation instead of special-cased branches.</li>
+          <li>In review: the rest of the GPU backend and the distributed solver from the run above.</li>
+          <li>Type-safe finite field arithmetic for primes up to 2&#179;&#185;&nbsp;&minus;&nbsp;1 via const generics and SIMD intrinsics; non-prime fields via Zech logarithms.</li>
+          <li>Wait-free atomic data structures with trie-based backing and write-once semantics.</li>
+          <li>400+ <a class="ref" href="https://docs.rs/proptest">property-based tests</a>, plus <a class="ref" href="https://docs.rs/loom"><code style="font-family: var(--mono); color: var(--code-color)">loom</code></a>/<a class="ref" href="https://github.com/rust-lang/miri"><code style="font-family: var(--mono); color: var(--code-color)">miri</code></a> against UB. Found a priority inversion via <a class="ref" href="https://docs.rs/tracing"><code style="font-family: var(--mono); color: var(--code-color)">tracing</code></a>; fixing it saved days of computation.</li>
+        </ul>{% endif %}
+        <div class="gallery two">
+          <a class="fig" href="/img/gemm-phases.png" target="_blank" rel="noopener"><img src="/img/thumb/gemm-phases.webp" alt="{% if lang == "fr" %}Le produit matriciel sur F2 sur un seul H200, phase par phase&nbsp;: de 1&nbsp;579 à 10&nbsp;031 billions d’opérations binaires par seconde à la taille 65536, avec deux grands sauts aux phases 3 et 8{% else %}The F2 matrix multiply on one H200, phase by phase: from 1,579 to 10,031 trillion bit operations per second at size 65536, with two big steps at phases 3 and 8{% endif %}" loading="lazy" />{% if lang == "fr" %}<span>de 1&nbsp;579 &agrave; 10&nbsp;031 billions d&rsquo;op./s</span>{% else %}<span>1,579 → 10,031 trillion ops/s</span>{% endif %}</a>
+          <a class="fig" href="/img/naive-vs-antidiag-cpu.png" target="_blank" rel="noopener"><img src="/img/thumb/naive-vs-antidiag-cpu.webp" alt="{% if lang == "fr" %}Multiplication de Milnor anti-diagonale contre standard sur CPU&nbsp;: l’accélération passe de 1,9 fois au degré 50 à 18 fois au degré 600{% else %}Anti-diagonal versus standard Milnor multiplication on the CPU: speedup grows from 1.9 times at degree 50 to 18 times at degree 600{% endif %}" loading="lazy" />{% if lang == "fr" %}<span>18&times; au degr&eacute; 600</span>{% else %}<span>18&times; at degree 600</span>{% endif %}</a>
+        </div>
+        {% if lang == "fr" %}<p style="margin: 10px 0 0; font-size: var(--small-fs); color: var(--dim)">Depuis 2025, mon code est &eacute;crit avec des agents de programmation IA (Claude Code), &agrave; partir de mes conceptions et de mes id&eacute;es d&rsquo;optimisation. Tout ce qui est fusionn&eacute; en amont est relu &agrave; la main par Hood Chatham et moi.</p>{% else %}<p style="margin: 10px 0 0; font-size: var(--small-fs); color: var(--dim)">Since 2025, my code has been written with AI coding agents (Claude Code), from my designs and optimization ideas. Everything merged upstream is reviewed by hand by Hood Chatham and me.</p>{% endif %}
+      </article>
+
+      <article>
+        <div style="display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap">
+          <h3 style="margin: 0; font-size: 15px; color: var(--bright); font-family: var(--mono-ui); font-weight: 700"><a href="https://github.com/JoeyBF/SeqSee" style="color: var(--bright)">SeqSee</a></h3>
+          {% if lang == "fr" %}<span style="color: var(--dim); font-size: var(--meta-fs); font-family: var(--mono-ui)">Python &middot; auteur &middot; depuis 2024</span>{% else %}<span style="color: var(--dim); font-size: var(--meta-fs); font-family: var(--mono-ui)">Python &middot; author &middot; 2024&ndash;present</span>{% endif %}
+        </div>
+        {% if lang == "fr" %}<ul style="margin: var(--ul-margin); padding-left: var(--ul-pad); display: var(--ul-display); flex-direction: column; gap: 6px; margin-top: 8px">
+          <li>Transforme du JSON en graphiques interactifs et autonomes de suites spectrales en HTML+SVG &mdash; panoramique et zoom, KaTeX, collections de plusieurs pages, th&egrave;mes personnalisables.</li>
+          <li>Sch&eacute;ma JSON obtenu par introspection Pydantic; Nix flakes, uv, ruff, pyright; publi&eacute; sur PyPI.</li>
+          <li>Un moteur de rendu WebGL pour les tr&egrave;s grands graphiques&nbsp;: le graphique complet jusqu&rsquo;&agrave; la tige 400 ci-dessous, avec 1,1&nbsp;million de n&oelig;uds et d&rsquo;ar&ecirc;tes, tient dans un fichier de 1,4&nbsp;Mo d&eacute;cod&eacute; en environ 130&nbsp;ms.</li>
+        </ul>{% else %}<ul style="margin: var(--ul-margin); padding-left: var(--ul-pad); display: var(--ul-display); flex-direction: column; gap: 6px; margin-top: 8px">
+          <li>Turns JSON into self-contained interactive HTML+SVG spectral sequence charts &mdash; pan/zoom, KaTeX, multi-page collections, custom theming.</li>
+          <li>Pydantic-introspected JSON schema; Nix flakes, uv, ruff, pyright; published on PyPI.</li>
+          <li>A WebGL renderer for huge charts: the full stem-400 chart below, 1.1 million nodes and edges, is a 1.4&nbsp;MB file that decodes in ~130&nbsp;ms.</li>
+        </ul>{% endif %}
+        <div style="margin-top: 14px; border: var(--card-border); border-radius: var(--card-radius); overflow: hidden">
+          <iframe id="chart-frame" loading="lazy" title="{% if lang == "fr" %}Page E2 d’Adams jusqu’à la tige 400, dessinée avec SeqSee{% else %}Adams E2 page through stem 400, rendered with SeqSee{% endif %}" class="chart-frame" style="width: 100%; border: none; display: block; background: var(--bg)"></iframe>
+        </div>
+        {% if lang == "fr" %}<p style="margin: 8px 0 0; font-size: var(--small-fs); color: var(--dim)">&uarr; en direct&nbsp;: la page E&#8322; d&rsquo;Adams 2-primaire compl&egrave;te jusqu&rsquo;&agrave; la tige 400, avec ses 253&nbsp;204 g&eacute;n&eacute;rateurs et 884&nbsp;312 produits par h&#8320;, h&#8321;, h&#8322;, dessin&eacute;e par le moteur WebGL de SeqSee. Faites d&eacute;filer pour zoomer, glissez pour vous d&eacute;placer. <a class="chart-page" href="/charts/adams-e2-n400-dark.html#chart=0&x=205.00&y=100.00&zoom=0.029" style="font-family: var(--mono-ui)">plein &eacute;cran&nbsp;&rarr;</a> &middot; <a href="/charts/" style="font-family: var(--mono-ui)">tous les graphiques&nbsp;&rarr;</a></p>{% else %}<p style="margin: 8px 0 0; font-size: var(--small-fs); color: var(--dim)">&uarr; live: the full 2-primary Adams E&#8322; page through stem 400, with all 253,204 generators and 884,312 h&#8320;, h&#8321;, h&#8322; products, drawn by SeqSee&rsquo;s WebGL renderer. Scroll to zoom in, drag to pan. <a class="chart-page" href="/charts/adams-e2-n400-dark.html#chart=0&x=205.00&y=100.00&zoom=0.029" style="font-family: var(--mono-ui)">full screen&nbsp;&rarr;</a> &middot; <a href="/charts/" style="font-family: var(--mono-ui)">all charts&nbsp;&rarr;</a></p>{% endif %}
+      </article>
+    </div>
+  </section>
+
+  <hr style="border-style: var(--hr-style); border-width: var(--hr-width); border-color: var(--hr-color); margin: var(--hr-margin)" />
+
+  <section id="github" data-screen-label="GitHub">
+    <h2 style="color: var(--bright); font-size: var(--h2-fs); margin: var(--h2-margin); font-weight: 700"><span style="display: var(--hacker-only); color: var(--accent)">## </span>GitHub</h2>
+    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px">
+        <a class="repo-card" data-repo="SpectralSequences/sseq" href="https://github.com/SpectralSequences/sseq" style="display: block; border: var(--card-border); background: var(--card-bg); border-radius: var(--card-radius); padding: 12px 14px; text-decoration: none; color: var(--fg)">
+          <div style="display: flex; align-items: baseline; gap: 8px; justify-content: space-between">
+            <span style="font-family: var(--mono-ui); font-weight: 700; color: var(--link)">SpectralSequences/sseq</span>
+            <span style="color: var(--dim); font-size: 12px; white-space: nowrap">&#9733; <span data-f="stars">&mdash;</span></span>
+          </div>
+          <div data-f="desc" style="font-size: 13px; color: var(--fg); margin-top: 4px; line-height: 1.5">The root repository for the SpectralSequences project.</div>
+          <div style="display: flex; align-items: center; gap: 6px; margin-top: 8px; font-size: 12px; color: var(--dim)">
+            <span data-f="dot" style="width: 9px; height: 9px; border-radius: 50%; background: #dea584; display: inline-block"></span>
+            <span data-f="lang">Rust</span>
+          </div>
+        </a>
+        <a class="repo-card" data-repo="JoeyBF/SeqSee" href="https://github.com/JoeyBF/SeqSee" style="display: block; border: var(--card-border); background: var(--card-bg); border-radius: var(--card-radius); padding: 12px 14px; text-decoration: none; color: var(--fg)">
+          <div style="display: flex; align-items: baseline; gap: 8px; justify-content: space-between">
+            <span style="font-family: var(--mono-ui); font-weight: 700; color: var(--link)">JoeyBF/SeqSee</span>
+            <span style="color: var(--dim); font-size: 12px; white-space: nowrap">&#9733; <span data-f="stars">&mdash;</span></span>
+          </div>
+          <div data-f="desc" style="font-size: 13px; color: var(--fg); margin-top: 4px; line-height: 1.5">A generic visualization tool for spectral sequence data.</div>
+          <div style="display: flex; align-items: center; gap: 6px; margin-top: 8px; font-size: 12px; color: var(--dim)">
+            <span data-f="dot" style="width: 9px; height: 9px; border-radius: 50%; background: #3572A5; display: inline-block"></span>
+            <span data-f="lang">Python</span>
+          </div>
+        </a>
+        <a class="repo-card" data-repo="JoeyBF/JoeyBF.github.io" href="https://github.com/JoeyBF/JoeyBF.github.io" style="display: block; border: var(--card-border); background: var(--card-bg); border-radius: var(--card-radius); padding: 12px 14px; text-decoration: none; color: var(--fg)">
+          <div style="display: flex; align-items: baseline; gap: 8px; justify-content: space-between">
+            <span style="font-family: var(--mono-ui); font-weight: 700; color: var(--link)">JoeyBF/JoeyBF.github.io</span>
+            <span style="color: var(--dim); font-size: 12px; white-space: nowrap">&#9733; <span data-f="stars">&mdash;</span></span>
+          </div>
+          <div data-f="desc" style="font-size: 13px; color: var(--fg); margin-top: 4px; line-height: 1.5">Personal website</div>
+          <div style="display: flex; align-items: center; gap: 6px; margin-top: 8px; font-size: 12px; color: var(--dim)">
+            <span data-f="dot" style="width: 9px; height: 9px; border-radius: 50%; background: #e34c26; display: inline-block"></span>
+            <span data-f="lang">HTML</span>
+          </div>
+        </a>
+    </div>
+    <div style="margin-top: 18px">
+      <div style="color: var(--dim); font-size: var(--meta-fs); margin-bottom: 8px; font-family: var(--mono-ui)">{% if lang == "fr" %}<span>activit&eacute; r&eacute;cente</span>{% else %}<span>recent activity</span>{% endif %}</div>
+      <div id="gh-events" style="display: flex; flex-direction: column; gap: 5px; font-size: 13px; font-family: var(--mono-ui)">
+        <div class="gh-event" style="display: flex; gap: 12px"><span style="color: var(--dim); min-width: {% if lang == "fr" %}48px{% else %}32px{% endif %}; text-align: right">&hellip;</span><span>{% if lang == "fr" %}r&eacute;cup&eacute;ration depuis api.github.com&hellip;{% else %}fetching from api.github.com&hellip;{% endif %}</span></div>
+      </div>
+      <p style="margin: 12px 0 0; font-size: var(--small-fs); color: var(--dim)"><span id="gh-note">{% if lang == "fr" %}en direct de l&rsquo;API GitHub &mdash;{% else %}live from the GitHub API &mdash;{% endif %}</span> {% if lang == "fr" %}<span>historique complet sur</span>{% else %}<span>full history at</span>{% endif %} <a href="https://github.com/JoeyBF">github.com/JoeyBF</a>.</p>
+    </div>
+  </section>
+
+  <hr style="border-style: var(--hr-style); border-width: var(--hr-width); border-color: var(--hr-color); margin: var(--hr-margin)" />
+
+  <section id="research" data-screen-label="Research">
+    <h2 style="color: var(--bright); font-size: var(--h2-fs); margin: var(--h2-margin); font-weight: 700"><span style="display: var(--hacker-only); color: var(--accent)">## </span>{% if lang == "fr" %}<span>Recherche</span>{% else %}<span>Research</span>{% endif %}</h2>
+    <div style="display: flex; flex-direction: column; gap: 20px">
+      <article>
+        {% if lang == "fr" %}<div style="color: var(--bright)">La page E&#8322; d&rsquo;Adams de la sph&egrave;re jusqu&rsquo;&agrave; la tige 400</div>{% else %}<div style="color: var(--bright)">The Adams E&#8322; page of the sphere through stem 400</div>{% endif %}
+        {% if lang == "fr" %}<div style="color: var(--dim); font-size: var(--small-fs); margin-top: 3px">2026 &middot; calcul&eacute;e sur la HPC Grid de Wayne State &middot; publication des donn&eacute;es en pr&eacute;paration</div>{% else %}<div style="color: var(--dim); font-size: var(--small-fs); margin-top: 3px">2026 &middot; computed on Wayne State&rsquo;s HPC Grid &middot; data release in preparation</div>{% endif %}
+        {% if lang == "fr" %}<p style="margin: 6px 0 0">La r&eacute;solution minimale de &#120125;&#8322; sur l&rsquo;alg&egrave;bre de Steenrod jusqu&rsquo;&agrave; la tige 400 et la filtration 202&nbsp;: 253&nbsp;204 g&eacute;n&eacute;rateurs dans 81&nbsp;002 bidegr&eacute;s, dont 173&nbsp;007 se trouvent au-del&agrave; du meilleur graphique pr&eacute;c&eacute;dent (Wu, t&nbsp;&le;&nbsp;350). Accord complet avec le graphique de Wu sur les 50&nbsp;399 bidegr&eacute;s couverts par les deux.</p>{% else %}<p style="margin: 6px 0 0">The minimal resolution of &#120125;&#8322; over the Steenrod algebra through stem 400 and filtration 202: 253,204 generators in 81,002 bidegrees, of which 173,007 lie beyond the previous best chart (Wu, t&nbsp;&le;&nbsp;350). Complete agreement with Wu&rsquo;s chart on the 50,399 bidegrees both cover.</p>{% endif %}
+      </article>
+      <article>
+        <div style="color: var(--bright)">The E&#8322; page of the 2-primary Adams spectral sequence in a large range</div>
+        <div style="color: var(--dim); font-size: var(--small-fs); margin-top: 3px">{% if lang == "fr" %}<span>avec Dexter Chua et Hood Chatham</span>{% else %}<span>with Dexter Chua and Hood Chatham</span>{% endif %} &middot; Zenodo, 2023 &middot; <a href="https://doi.org/10.5281/zenodo.8021736" style="font-family: var(--mono-ui)">doi:10.5281/zenodo.8021736</a></div>
+        {% if lang == "fr" %}<p style="margin: 6px 0 0">Un calcul distribu&eacute; de plus de 5&nbsp;300 jours-CPU sur 19 n&oelig;uds de 64&nbsp;c&oelig;urs, qui a produit 22,9&nbsp;To de donn&eacute;es compress&eacute;es. &Agrave; sa publication, le jeu de donn&eacute;es de pointe en th&eacute;orie de l&rsquo;homotopie stable computationnelle.</p>{% else %}<p style="margin: 6px 0 0">A 5,300+ CPU-day distributed computation on 19 64-core nodes, producing 22.9&nbsp;TB of compressed data. At release, the state-of-the-art dataset in computational stable homotopy theory.</p>{% endif %}
+      </article>
+      <article>
+        <div style="color: var(--bright)">Milnor&ndash;Moore theorems for bialgebras in characteristic zero</div>
+        <div style="color: var(--dim); font-size: var(--small-fs); margin-top: 3px">{% if lang == "fr" %}<span>avec Yatin Patel et Andrew Salch</span>{% else %}<span>with Yatin Patel and Andrew Salch</span>{% endif %} &middot; J. Algebra, 2023 &middot; <a href="https://doi.org/10.1016/j.jalgebra.2023.02.020" style="font-family: var(--mono-ui)">doi:10.1016/j.jalgebra.2023.02.020</a></div>
+        {% if lang == "fr" %}<p style="margin: 6px 0 0">Une extension de l&rsquo;&eacute;quivalence classique de Milnor&ndash;Moore &agrave; certaines big&egrave;bres sans antipode.</p>{% else %}<p style="margin: 6px 0 0">An extension of the classic Milnor&ndash;Moore equivalence to certain bialgebras without antipodes.</p>{% endif %}
+      </article>
+      <article>
+        <div style="color: var(--bright)">Automated inference in the Adams spectral sequence</div>
+        <div style="color: var(--dim); font-size: var(--small-fs); margin-top: 3px">{% if lang == "fr" %}<span>Th&egrave;se de doctorat</span>{% else %}<span>PhD thesis</span>{% endif %} &middot; Wayne State University, 2025</div>
+        {% if lang == "fr" %}<p style="margin: 6px 0 0">Deux nouveaux algorithmes de d&eacute;duction automatique des diff&eacute;rentielles&nbsp;: un algorithme local fond&eacute; sur une comptabilit&eacute; minutieuse d&rsquo;espaces affines, et un algorithme global qui reformule tout le probl&egrave;me en SAT.</p>{% else %}<p style="margin: 6px 0 0">Two novel algorithms for automated differential deduction: a local one built on careful bookkeeping of affine spaces, and a global one that rephrases the whole problem as SAT.</p>{% endif %}
+      </article>
+    </div>
+  </section>
+
+  <hr style="border-style: var(--hr-style); border-width: var(--hr-width); border-color: var(--hr-color); margin: var(--hr-margin)" />
+
+  <section id="talks" data-screen-label="Talks">
+    <h2 style="color: var(--bright); font-size: var(--h2-fs); margin: var(--h2-margin); font-weight: 700"><span style="display: var(--hacker-only); color: var(--accent)">## </span>{% if lang == "fr" %}<span>Expos&eacute;s</span>{% else %}<span>Talks</span>{% endif %}</h2>
+    <article>
+      <div style="color: var(--bright)">Computing Ext to stem 400 on an HPC cluster: a worklog</div>
+      {% if lang == "fr" %}<div style="color: var(--dim); font-size: var(--small-fs); margin-top: 3px">S&eacute;minaire de topologie &middot; Wayne State University &middot; 27&nbsp;octobre 2026 &middot; 70&nbsp;min avec questions &middot; en anglais &middot; <a href="https://youtu.be/5b8YDziWjAo" style="font-family: var(--mono-ui)">vid&eacute;o&nbsp;&rarr;</a> &middot; <a href="/Ext400/" style="font-family: var(--mono-ui)">diapos&nbsp;&rarr;</a></div>{% else %}<div style="color: var(--dim); font-size: var(--small-fs); margin-top: 3px">Topology seminar &middot; Wayne State University &middot; October 27, 2026 &middot; 70 min with Q&amp;A &middot; <a href="https://youtu.be/5b8YDziWjAo" style="font-family: var(--mono-ui)">video&nbsp;&rarr;</a> &middot; <a href="/Ext400/" style="font-family: var(--mono-ui)">slides&nbsp;&rarr;</a></div>{% endif %}
+      {% if lang == "fr" %}<p style="margin: 6px 0 0">Il est bien connu que le meilleur outil pour calculer les tiges stables est la suite spectrale d&rsquo;Adams, qui part de la cohomologie de l&rsquo;alg&egrave;bre de Steenrod. Celle-ci est connue dans une large plage, et une longue tradition consiste &agrave; la calculer toujours plus loin. En pratique, cela ne demande que du mat&eacute;riel et de la patience. Je n&rsquo;avais ni l&rsquo;un ni l&rsquo;autre.</p>{% endif %}
+      {% if lang == "fr" %}<p style="margin: 6px 0 0">Cet expos&eacute; raconte comment j&rsquo;ai am&eacute;lior&eacute;, au fil des derniers mois, mon impl&eacute;mentation du r&eacute;solveur d&rsquo;Ext de sseq. Je pars d&rsquo;un calcul local sur mon ordinateur, je passe par plusieurs rondes de d&eacute;couverte et de correction de goulots d&rsquo;&eacute;tranglement, et je finis par utiliser une bonne partie de la grappe de calcul haute performance de Wayne State. Au programme&nbsp;: des graphiques et des d&eacute;mos en direct. Aucune exp&eacute;rience en calcul haute performance requise.</p>{% endif %}
+      {% if lang == "en" %}<p style="margin: 6px 0 0">It is well known that the best tool for computing the stable stems is the Adams spectral sequence, which starts from the cohomology of the Steenrod algebra. It is known in a large range, with a long tradition of computing it further and further. In practice, this only requires hardware and patience. I had neither.</p>{% endif %}
+      {% if lang == "en" %}<p style="margin: 6px 0 0">This talk is the story of how I kept upgrading my implementation of the ext resolver from sseq over the last several months. I start from a local run on my computer, go through several rounds of finding and fixing bottlenecks, and end up using a significant chunk of Wayne State&rsquo;s High Performance Computing cluster. Expect charts and live demos. No HPC experience required.</p>{% endif %}
+    </article>
+  </section>
+
+  <hr style="border-style: var(--hr-style); border-width: var(--hr-width); border-color: var(--hr-color); margin: var(--hr-margin)" />
+
+  <section id="cv" data-screen-label="CV">
+    <h2 style="color: var(--bright); font-size: var(--h2-fs); margin: var(--h2-margin); font-weight: 700"><span style="display: var(--hacker-only); color: var(--accent)">## </span>{% if lang == "fr" %}<span>CV abr&eacute;g&eacute;</span>{% else %}<span>CV, abridged</span>{% endif %}</h2>
+    {% if lang == "fr" %}<dl style="display: var(--dl-display); grid-template-columns: 110px 1fr; gap: 10px 20px; margin: 0">
+      <dt style="color: var(--dim); font-family: var(--mono-ui); font-size: var(--meta-fs)">2020&ndash;2025</dt>
+      <dd style="margin: var(--dd-margin)">Doctorat (Ph.&nbsp;D.) en math&eacute;matiques, Wayne State University. J&rsquo;y ai aussi enseign&eacute; l&rsquo;alg&egrave;bre (College Algebra) et le calcul diff&eacute;rentiel (Calculus&nbsp;I) &mdash; en misant sur la compr&eacute;hension en profondeur plut&ocirc;t que sur le par c&oelig;ur; mes &eacute;valuations en ont souffert d&rsquo;autant.</dd>
+      <dt style="color: var(--dim); font-family: var(--mono-ui); font-size: var(--meta-fs)">2018&ndash;2019</dt>
+      <dd style="margin: var(--dd-margin)">Ma&icirc;trise (M.&nbsp;Sc.) en math&eacute;matiques, Western University.</dd>
+      <dt style="color: var(--dim); font-family: var(--mono-ui); font-size: var(--meta-fs)">2012&ndash;2018</dt>
+      <dd style="margin: var(--dd-margin)">Baccalaur&eacute;at sp&eacute;cialis&eacute; (B.&nbsp;Sc.) en math&eacute;matiques, Universit&eacute; d&rsquo;Ottawa, <em>magna cum laude</em>.</dd>
+      <dt style="color: var(--dim); font-family: var(--mono-ui); font-size: var(--meta-fs)">outils</dt>
+      <dd style="margin: var(--dd-margin)">Rust (principal, 5&nbsp;ans), CUDA/PTX (Hopper), Python (15&nbsp;ans), C/C++, assembleur x86-64, WGSL &middot; <a class="ref" href="https://docs.rs/cudarc">cudarc</a>, <a class="ref" href="https://docs.nvidia.com/cuda/nvrtc/index.html">NVRTC</a>, Nsight, <a class="ref" href="https://docs.rs/rayon">rayon</a> &middot; NixOS, Slurm, GitHub Actions &middot; proptest, Miri, Loom, Criterion, perf, flamegraph.</dd>
+      <dt style="color: var(--dim); font-family: var(--mono-ui); font-size: var(--meta-fs)">langues</dt>
+      <dd style="margin: var(--dd-margin)">Fran&ccedil;ais (langue maternelle), anglais (niveau quasi natif), allemand et russe (B1+).</dd>
+    </dl>{% else %}<dl style="display: var(--dl-display); grid-template-columns: 110px 1fr; gap: 10px 20px; margin: 0">
+      <dt style="color: var(--dim); font-family: var(--mono-ui); font-size: var(--meta-fs)">2020&ndash;2025</dt>
+      <dd style="margin: var(--dd-margin)">PhD in Mathematics, Wayne State University. Also taught College Algebra and Calculus&nbsp;I &mdash; emphasized deep understanding over rote; evaluations suffered accordingly.</dd>
+      <dt style="color: var(--dim); font-family: var(--mono-ui); font-size: var(--meta-fs)">2018&ndash;2019</dt>
+      <dd style="margin: var(--dd-margin)">MSc in Mathematics, Western University.</dd>
+      <dt style="color: var(--dim); font-family: var(--mono-ui); font-size: var(--meta-fs)">2012&ndash;2018</dt>
+      <dd style="margin: var(--dd-margin)">Honors BSc in Mathematics, University of Ottawa, <em>magna cum laude</em>.</dd>
+      <dt style="color: var(--dim); font-family: var(--mono-ui); font-size: var(--meta-fs)">stack</dt>
+      <dd style="margin: var(--dd-margin)">Rust (primary, 5 yrs), CUDA/PTX (Hopper), Python (15 yrs), C/C++, x86-64 ASM, WGSL &middot; <a class="ref" href="https://docs.rs/cudarc">cudarc</a>, <a class="ref" href="https://docs.nvidia.com/cuda/nvrtc/index.html">NVRTC</a>, Nsight, <a class="ref" href="https://docs.rs/rayon">rayon</a> &middot; NixOS, Slurm, GitHub Actions &middot; proptest, Miri, Loom, Criterion, perf, flamegraph.</dd>
+      <dt style="color: var(--dim); font-family: var(--mono-ui); font-size: var(--meta-fs)">languages</dt>
+      <dd style="margin: var(--dd-margin)">French (native), English (functionally native), German &amp; Russian (B1+).</dd>
+    </dl>{% endif %}
+    {% if lang == "fr" %}<p style="margin: 16px 0 0; font-size: 14px; color: var(--dim)">Tous les d&eacute;tails dans le <a href="/uploads/Resume_joeybf.pdf" hreflang="en">CV en PDF</a> (en anglais).</p>{% else %}<p style="margin: 16px 0 0; font-size: 14px; color: var(--dim)">Full details in the <a href="/uploads/Resume_joeybf.pdf">PDF resume</a>.</p>{% endif %}
+  </section>
+
+  <hr style="border-style: var(--hr-style); border-width: var(--hr-width); border-color: var(--hr-color); margin: var(--hr-margin)" />
+
+  <section id="offclock" data-screen-label="Interests">
+    <h2 style="color: var(--bright); font-size: var(--h2-fs); margin: var(--h2-margin); font-weight: 700"><span style="display: var(--hacker-only); color: var(--accent)">## </span>{% if lang == "fr" %}<span>Dans mes temps libres</span>{% else %}<span>Off the clock</span>{% endif %}</h2>
+    {% if lang == "fr" %}<p style="margin: 0">Mots crois&eacute;s (je viens &agrave; bout de ceux du jeudi du NYT; le samedi, c&rsquo;est le boss final), &eacute;checs (1500 en rapide, et &ccedil;a monte), cuisine et cin&eacute;ma.</p>{% else %}<p style="margin: 0">Crosswords (NYT Thursday solver, Saturday is the boss fight), chess (1500 rapid and climbing), cooking, and cinema.</p>{% endif %}
+  </section>
+
+  <hr style="border-style: var(--hr-style); border-width: var(--hr-width); border-color: var(--hr-color); margin: var(--hr-margin)" />
+
+  <footer style="display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; color: var(--dim); font-size: var(--foot-fs); font-family: var(--mono-ui)">
+    <span>&copy; 2026 Joey Beauvais-Feisthauer &middot; v2.0.0 <span title="{% if lang == "fr" %}changement incompatible&nbsp;: Ext va maintenant jusqu’à la tige 400{% else %}breaking change: Ext now goes to stem 400{% endif %}">(2026-11-10)</span></span>
+    {% if lang == "fr" %}<span style="display: var(--hacker-only)"><span class="key-hint">appuyez sur <span style="color: var(--accent)">`</span> pour un terminal</span><span class="touch-hint">touchez <span style="color: var(--accent)">~/joeybf</span> pour un terminal</span> &middot; HTML fait main, assembl&eacute; par Zola (en Rust, &eacute;videmment)</span>{% else %}<span style="display: var(--hacker-only)"><span class="key-hint">press <span style="color: var(--accent)">`</span> for a shell</span><span class="touch-hint">tap <span style="color: var(--accent)">~/joeybf</span> for a shell</span> &middot; hand-rolled HTML, templated by Zola (in Rust, naturally)</span>{% endif %}
+    {% if lang == "fr" %}<span style="display: var(--web1-only)">affichage optimal dans n&rsquo;importe quel navigateur</span>{% else %}<span style="display: var(--web1-only)">best viewed in any browser</span>{% endif %}
+  </footer>
+
+</div>
+</div>
+
+<div id="term" style="position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; display: none; padding: 0 16px">
+  <div style="max-width: 860px; margin: 0 auto; background: rgba(6,10,8,0.94); border: 1px solid #2a332b; border-bottom: none; border-radius: 6px 6px 0 0; box-shadow: 0 -8px 40px rgba(0,0,0,0.55); backdrop-filter: blur(6px)">
+    <div style="display: flex; justify-content: space-between; align-items: center; padding: 7px 14px; border-bottom: 1px solid #1b221c; font-family: var(--mono); font-size: 12px; color: #7a857a">
+      <span>joey@joeybf.phd &mdash; sh</span>
+      <button id="term-close" class="term-close" type="button" style="background: none; border: none; color: #7a857a; cursor: pointer; font-family: inherit; font-size: 13px">[x]</button>
+    </div>
+    <div id="term-body" style="max-height: 260px; overflow-y: auto; padding: 12px 14px 14px; font-family: var(--mono); font-size: 13px; line-height: 1.55; cursor: text">
+      <div id="term-lines"></div>
+      <div style="display: flex; gap: 8px; margin-top: 2px">
+        <span style="color: #4ade80">$</span>
+        <input id="term-input" autocomplete="off" spellcheck="false" aria-label="shell" style="flex: 1; background: transparent; border: none; outline: none; color: #e8ede8; font-family: var(--mono); font-size: 13px; padding: 0" />
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>{{ get_url(path="@/_index.md", lang="en") }}</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="{{ get_url(path='@/_index.md', lang='en') }}"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="{{ get_url(path='@/_index.md', lang='fr') }}"/>
+  </url>
+  <url>
+    <loc>{{ get_url(path="@/_index.md", lang="fr") }}</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="{{ get_url(path='@/_index.md', lang='en') }}"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="{{ get_url(path='@/_index.md', lang='fr') }}"/>
+  </url>
+  <url>
+    <loc>{{ get_url(path="Ext400/") }}</loc>
+  </url>
+  <url>
+    <loc>{{ get_url(path="charts/") }}</loc>
+  </url>
+  <url>
+    <loc>{{ get_url(path="charts/adams-e2-n400.html") }}</loc>
+  </url>
+</urlset>

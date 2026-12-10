@@ -1,0 +1,10 @@
+# Zola site config: https://www.getzola.org/documentation/getting-started/configuration/
+base_url = "https://joeybf.phd"
+title = "Joey Beauvais-Feisthauer"
+default_language = "en"
+compile_sass = false
+build_search_index = false
+generate_feeds = false
+
+[languages.fr]
+title = "Joey Beauvais-Feisthauer"

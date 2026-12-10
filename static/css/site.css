@@ -1,0 +1,70 @@
+:root {
+  --bg: #0b0d0c; --fg: #c4ccc4; --dim: #7a857a; --bright: #e8ede8;
+  --accent: #4ade80; --link: #4ade80; --link-hover: #86efac; --visited: #4ade80;
+  --rule: #2a332b; --mono: "Berkeley Mono", ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
+  --body-font: var(--mono); --mono-ui: var(--mono);
+  --fs: 15px; --lh: 1.65; --maxw: 720px; --wrap-margin: 0 auto; --pad: 48px 24px 80px;
+  --h1-fs: 30px; --h1-margin: 6px 0 4px; --h1-ls: -0.02em;
+  --h2-fs: 17px; --h2-margin: 0 0 14px; --meta-fs: 13px; --small-fs: 13.5px; --foot-fs: 12.5px;
+  --hacker-only: inline; --web1-only: none; --canvas-display: block; --sidebar-display: flex;
+  --header-display: flex; --nav-display: flex;
+  --ul-display: flex; --ul-margin: 0; --ul-pad: 22px; --li-gap: 8px;
+  --dl-display: block; --dd-margin: 0;
+  --hr-style: solid; --hr-width: 1px 0 0 0; --hr-color: var(--rule); --hr-margin: 36px 0;
+  --btn-ff: var(--mono); --btn-fs: 12px; --btn-pad: 5px 12px; --btn-border: 1px solid var(--rule); --btn-bg: rgba(11,13,12,0.6); --btn-color: #7a857a; --btn-radius: 2px;
+  --code-color: var(--accent); --card-border: 1px solid var(--rule); --card-bg: rgba(15,20,16,0.55); --card-radius: 4px;
+  --dl-display: grid;
+}
+html[data-theme="web1"] {
+  --bg: #ffffff; --fg: #000000; --dim: #000000; --bright: #000000;
+  --accent: #0000ee; --link: #0000ee; --link-hover: #0000ee; --visited: #551a8b;
+  --body-font: "Times New Roman", Times, serif; --mono-ui: "Times New Roman", Times, serif;
+  --fs: 16px; --lh: normal; --maxw: none; --wrap-margin: 0; --pad: 8px;
+  --h1-fs: 2em; --h1-margin: 0.67em 0; --h1-ls: normal;
+  --h2-fs: 1.5em; --h2-margin: 0.83em 0; --meta-fs: small; --small-fs: small; --foot-fs: small;
+  --hacker-only: none; --web1-only: inline; --canvas-display: none; --sidebar-display: none;
+  --header-display: block; --nav-display: block;
+  --ul-display: block; --ul-margin: 1em 0; --ul-pad: 40px; --li-gap: 0;
+  --dl-display: block; --dd-margin: 0 0 0.6em 40px;
+  --hr-style: inset; --hr-width: 1px; --hr-color: #eee; --hr-margin: 0.5em auto;
+  --btn-ff: sans-serif; --btn-fs: 13.3px; --btn-pad: 2px 8px; --btn-border: 1px outset #ccc; --btn-bg: #efefef; --btn-color: #000; --btn-radius: 3px;
+  --code-color: #000; --card-border: 1px solid #999; --card-bg: #ffffff; --card-radius: 0px;
+}
+html, body { margin: 0; padding: 0; background: var(--bg); }
+body { font-family: var(--body-font); color: var(--fg); }
+html { scroll-behavior: smooth; scroll-padding-top: 40px; }
+a { color: var(--link); text-decoration: underline; text-underline-offset: 2px; }
+a:visited { color: var(--visited); }
+a.ref { text-decoration-style: dotted; }
+a:hover { color: var(--link-hover); }
+html:not([data-theme="web1"]) a:hover { background: rgba(74,222,128,0.14); }
+html:not([data-theme="web1"]) ::selection { background: #4ade80; color: #0b0d0c; }
+/* sidebar is 111px wide at left: max(24px, 50% - 555px); the 720px column starts at 50% - 360px, so it keeps a ~30px+ gap (after the scrollbar) down to 1060px */
+@media (max-width: 1059px) { [data-sidebar] { display: none !important; } }
+html[data-theme="web1"] .portrait-box { float: right; margin: 0 0 8px 16px; }
+html[data-theme="web1"] header::after { content: ""; display: block; clear: both; }
+/* phones: a floated 231px portrait leaves no room for the surname beside it, so wrap like the hacker header (text, then photo) */
+@media (max-width: 600px) { html[data-theme="web1"] { --header-display: flex; } html[data-theme="web1"] .portrait-box { float: none; margin: 0; } html[data-theme="web1"] header::after { display: none; } }
+.gallery { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin: 14px 0 0; }
+@media (max-width: 600px) { .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); } .gallery a.fig:last-child { grid-column: span 2; } }
+@media (max-width: 600px) { .gallery.two a.fig:last-child { grid-column: auto; } }
+a.fig { display: block; text-decoration: none; color: var(--dim); font-size: 11.5px; line-height: 1.35; }
+a.fig img { display: block; width: 100%; aspect-ratio: 2 / 1; object-fit: contain; object-position: center; background: #fbfcfd; border: var(--card-border); border-radius: var(--card-radius); margin-bottom: 4px; }
+html:not([data-theme="web1"]) a.fig:hover { background: none; color: var(--fg); }
+html:not([data-theme="web1"]) a.fig img { filter: invert(0.93) hue-rotate(180deg); }
+html:not([data-theme="web1"]) a.fig:hover img { border-color: var(--accent); }
+.chart-frame { height: 440px; }
+@media (max-width: 600px) { .chart-frame { height: 320px; } }
+.touch-hint { display: none; }
+@media (hover: none) and (pointer: coarse) { .key-hint { display: none; } .touch-hint { display: inline; } }
+/* hovers and controls that used to be runtime attributes */
+.btn { background: var(--btn-bg); border: var(--btn-border); color: var(--btn-color); font-family: var(--btn-ff); font-size: var(--btn-fs); padding: var(--btn-pad); cursor: pointer; white-space: nowrap; border-radius: var(--btn-radius); text-decoration: none; }
+a.btn:visited { color: var(--btn-color); }
+.btn:hover, a.btn:hover { color: var(--bright); background: var(--btn-bg); }
+.hover-accent:hover { color: #4ade80 !important; }
+.side-link { color: #7a857a; text-decoration: none; white-space: pre; }
+.side-link:visited { color: #7a857a; }
+.side-link.active, .side-link.active:visited { color: #4ade80; }
+.side-link:hover { color: #e8ede8 !important; background: none !important; }
+.repo-card:hover { border-color: #4ade80 !important; background: var(--card-bg) !important; }
+.term-close:hover { color: #e8ede8 !important; }
