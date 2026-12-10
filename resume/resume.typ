@@ -178,9 +178,9 @@
 - #tr[*Development Tools*][*Outils de développement*]: VSCode, Neovim | #tr[cargo ecosystem][écosystème cargo] (Rust), cudarc, NVRTC, uv, ruff, pyright (Python) | NixOS, Nix flakes, direnv | Slurm, Redis, Celery, GitHub Actions
 - #tr[*Testing & Performance*][*Tests et performance*]: proptest, Miri, Loom, Criterion, perf, flamegraph, tracing, Nsight
 - #tr[
-    *Human Languages*: French (native), English (functionally native), German/Russian (B1+)
+    *Languages*: French (native), English (functionally native), German/Russian (B1+). *Citizenship*: Canadian and French
   ][
-    *Langues*: français (langue maternelle), anglais (quasi natif), allemand et russe (B1+)
+    *Langues*: français (langue maternelle), anglais (quasi natif), allemand et russe (B1+). *Citoyenneté*: canadienne et française
   ]
 - #tr[
     *Interests*: Crosswords (NYT Thursday solver, aiming for Saturday), chess (Chess.com 1500 Rapid), cooking, cinema
