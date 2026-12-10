@@ -120,10 +120,10 @@ function evText(e) {
     const pr = { opened: 'ouverte', closed: 'fermée', reopened: 'rouverte' }, issue = { opened: 'ouvert', closed: 'fermé', reopened: 'rouvert' };
     switch (e.type) {
       case 'PushEvent': { const n = (p.commits || []).length || 1; return `${n} commit${n > 1 ? 's' : ''} poussé${n > 1 ? 's' : ''} vers ${repo}`; }
-      case 'PullRequestEvent': return `demande de tirage ${pr[p.action] || p.action} dans ${repo}`;
+      case 'PullRequestEvent': return `pull request ${pr[p.action] || p.action} dans ${repo}`;
       case 'IssuesEvent': return `ticket ${issue[p.action] || p.action} dans ${repo}`;
       case 'IssueCommentEvent': return `commentaire sur un ticket dans ${repo}`;
-      case 'PullRequestReviewEvent': return `revue d’une demande de tirage dans ${repo}`;
+      case 'PullRequestReviewEvent': return `revue d’une pull request dans ${repo}`;
       case 'CreateEvent': return p.ref_type === 'repository' ? `création de ${repo}` : `création de ${p.ref_type === 'branch' ? 'la branche' : p.ref_type === 'tag' ? 'l’étiquette' : p.ref_type} ${p.ref} dans ${repo}`;
       case 'ReleaseEvent': return `publication de ${p.release && p.release.tag_name} de ${repo}`;
       case 'WatchEvent': return `${repo} ajouté aux favoris`;
