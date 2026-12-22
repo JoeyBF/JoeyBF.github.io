@@ -13,7 +13,6 @@
 #let present = tr("present", "aujourd’hui")
 
 #show: resume.with(
-  font-size: tr(10pt, 9.8pt), // French runs longer; 9.8pt keeps it to one page
   author: tr("Joey Beauvais-Feisthauer, PhD", "Joey Beauvais-Feisthauer, Ph.\u{a0}D."),
   pronouns: tr("he/him", "il/lui"),
   location: tr("Québec City, QC", "Québec (Québec)"),
@@ -78,7 +77,7 @@
 - #tr[
     Extended the largest computation in my field to stem 400: a 37-day, \~25,000 GPU-hour run on up to 45 GPUs (H200, L40S, V100, A30) on a shared Slurm cluster; fault-tolerant, upgraded live \~20 times. Complete agreement with independent results.
   ][
-    Extension au degré 400 du plus grand calcul de mon domaine: 37~jours, \~25~000~heures-GPU, jusqu’à 45~GPU (H200, L40S, V100, A30) d’une grappe Slurm partagée; tolérant aux pannes, \~20~mises à jour à chaud. Accord total avec des calculs indépendants.
+    Extension au degré 400 du plus grand calcul du domaine: 37~jours, \~25~000~heures-GPU, jusqu’à 45~GPU (H200, L40S, V100, A30) d’une grappe Slurm partagée; tolérant aux pannes, \~20~mises à jour à chaud. Confirmé par des calculs indépendants.
   ]
 - #tr[
     Row reduction over $FF_2$ built on the GPU GEMM below: a 1,048,576 $times$ 1,048,576 matrix (137 GB) in 12 min on one H200, against \~35 h extrapolated for the best CPU code; production results Freivalds-verified.
@@ -115,12 +114,12 @@
 - #tr[
     Developed wait-free, write-once, trie-backed atomic data structures indexed by arbitrary tuples of integers.
   ][
-    Structures de données atomiques sans attente, à écriture unique, adossées à un trie et indexées par des tuples arbitraires d’entiers.
+    Structures de données atomiques sans attente, à écriture unique, sur trie, indexées par des tuples arbitraires d’entiers.
   ]
 - #tr[
     Put in place 400+ property-based tests (`proptest`) and `loom`/`miri` tests against UB and atomic memory ordering issues. Instrumented with `tracing`, which found a priority inversion; fixing it gave a 2$times$ speedup.
   ][
-    Plus de 400 tests basés sur les propriétés (`proptest`) et tests `loom`/`miri` contre les comportements indéfinis et les erreurs d’ordre mémoire atomique. Instrumentation avec `tracing`: une inversion de priorité trouvée et corrigée, pour une accélération de 2$times$.
+    Plus de 400 tests basés sur les propriétés (`proptest`) et tests `loom`/`miri` contre les comportements indéfinis et les erreurs d’ordre mémoire atomique. Avec `tracing`, une inversion de priorité trouvée et corrigée: accélération de 2$times$.
   ]
 
 #project(
@@ -132,7 +131,7 @@
 - #tr[
     Converts JSON data into self-contained interactive HTML charts for self-hosting, used by top researchers in the field. Added a WebGL2 renderer that fits the full stem-400 chart (1.1M nodes and edges) into a 1.4 MB file that decodes in \~130 ms.
   ][
-    Convertit du JSON en graphiques HTML interactifs et autonomes, à héberger soi-même, utilisés par des chercheurs de pointe. Moteur de rendu WebGL2: tout le graphique jusqu’au degré 400 (1,1~million de nœuds et d’arêtes) tient en 1,4~Mo, décodé en \~130~ms.
+    Convertit du JSON en graphiques HTML interactifs et autonomes, à héberger soi-même, utilisés par des chercheurs de pointe. Rendu WebGL2: tout le graphique jusqu’au degré 400 (1,1~million de nœuds et d’arêtes) tient en 1,4~Mo, décodé en \~130~ms.
   ]
 - #tr[
     Supports multi-page collections, KaTeX, pan/zoom, custom theming, with a `pydantic`-backed JSON schema. Built in Python with a Nix-flake development shell, `uv`, `ruff`, `pyright`, and published on PyPI.
