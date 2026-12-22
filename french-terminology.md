@@ -14,6 +14,9 @@ Legend: ✅ confirmed · ✏️ change recommended · ❓ no source settles it; 
 
 ## Changes recommended
 
+Applied in December 2026, except *demandes de fusion*: "pull request" stays, as the
+universal term (Joey's call). The French CV went to 9.8pt to stay on one page.
+
 | Term now | Where | Recommended | Evidence |
 |---|---|---|---|
 | cluster (HPC) | site ×7, CV ×2 | **grappe** (de calcul) | GDT: *grappe de serveurs* is the privileged term for "cluster". Alliance FR docs: "grappe" 15 times, "cluster" 0. Keep "clusters" in *multidiffusion TMA entre clusters*: that is NVIDIA's name for thread-block clusters. |
